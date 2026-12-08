@@ -1,8 +1,18 @@
 # Changelog
 
+[Français](CHANGELOG.fr.md)
+
 All notable changes to `tilttek/dice-bundle` will be documented in this file.
 
 Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) principles.
+
+## 0.2.5-alpha - 2026-12-08
+
+### Fixed
+
+- The journal keeps the moment of a roll in UTC and reads it back in UTC: under a PHP time zone other than UTC, a roll
+  given a date in UTC came back shifted by the zone's offset. An application whose PHP time zone is not UTC converts
+  the rows already kept once; see [Upgrading](doc/upgrading.md).
 
 ## 0.2.4-alpha - 2026-11-25
 
