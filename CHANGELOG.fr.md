@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=6131fffb8141f626a9a21a67ef8b7cd0edef429353d3d07e88e2dc481bba7e83 -->
+<!-- phil-dev source-sha256=906bb1f7bca4eac58d6da9c291bd5641ebce4a8b299ef44f1fbd84c79b7ce2f3 -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -7,9 +7,24 @@ Tous les changements notables de `tilttek/dice-bundle` sont consignés dans ce f
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
 
-## Non publié
+## 0.3.0-alpha - 2026-12-18
 
-La prochaine version est la 0.2.5-alpha.
+### Ajouté
+
+- Une page de preuve commune aux jets de `tilttek/dice`, aux jets cachés de `tilttek/secret-rolls` et aux tirages de
+  `tilttek/loot-tables` : `Application\Proof` lit ce que chaque bibliothèque publie (`Proof::ofRoll()`,
+  `Proof::ofSecretRoll()`, `Proof::ofLootDraw()`) et `dice_proof(proof)` montre le verdict, ce qui a été publié avant
+  le jet, ce que la révélation a publié, le résultat et la façon de le vérifier seul. Le bundle ne requiert aucune des
+  deux bibliothèques : le verdict est celui que donnent leurs vérificateurs. Une preuve illisible lève `InvalidProof`.
+
+### Sécurité
+
+- Refuse `symfony/form` et `symfony/validator` avant la 8.2.2 quand ils sont installés : le paquet s'en sert à
+  l'exécution quand l'application les a, et les versions de sécurité de Symfony du 2026-12-16 corrigent les avis sur les
+  versions antérieures, qui ne sont plus acceptées. Les avis corrigés : `symfony/form` `CVE-2026-151734` et
+  `CVE-2026-149616` ; `symfony/validator` `CVE-2026-151738` (élevé).
+
+## 0.2.5-alpha - 2026-12-08
 
 ### Corrigé
 

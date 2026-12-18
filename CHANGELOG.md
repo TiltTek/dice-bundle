@@ -6,6 +6,23 @@ All notable changes to `tilttek/dice-bundle` will be documented in this file.
 
 Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) principles.
 
+## 0.3.0-alpha - 2026-12-18
+
+### Added
+
+- A proof page shared by the rolls of `tilttek/dice`, the hidden rolls of `tilttek/secret-rolls` and the draws of
+  `tilttek/loot-tables`: `Application\Proof` reads what each library publishes — `Proof::ofRoll()`,
+  `Proof::ofSecretRoll()`, `Proof::ofLootDraw()` — and `dice_proof(proof)` shows the verdict, what was published before
+  the roll, what the reveal published, the outcome, and how to check it alone. The bundle requires neither library: the
+  verdict is the one their verifiers give. A proof that does not read throws `InvalidProof`.
+
+### Security
+
+- Refuses `symfony/form` and `symfony/validator` before 8.2.2 when installed: the package runs them when the application
+  has them, and the security releases of Symfony of 2026-12-16 fix the advisories on the earlier versions, which are no
+  longer accepted. The advisories fixed: `symfony/form` `CVE-2026-151734` and `CVE-2026-149616`; `symfony/validator`
+  `CVE-2026-151738` (high).
+
 ## 0.2.5-alpha - 2026-12-08
 
 ### Fixed
