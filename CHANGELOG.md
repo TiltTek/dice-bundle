@@ -6,6 +6,26 @@ All notable changes to `tilttek/dice-bundle` will be documented in this file.
 
 Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) principles.
 
+## 0.5.0-alpha - 2026-12-29
+
+**When upgrading**: on MySQL and MariaDB, run the migration that the next `doctrine:migrations:diff` writes, which
+brings the identifiers to `utf8mb4_bin` and keeps every row. It stops if a table holds two identifiers that differ by
+final spaces only. See [From 0.4 to 0.5](doc/upgrading.md#from-04-to-05). On PostgreSQL, there is nothing to run.
+
+### Security
+
+- On MySQL and MariaDB, the macros and the rolls of `ann` are no longer read, replaced, exported or erased as those of
+  `Ann` or `ánn`: `BinaryKeysListener` gives the owner, the context and the name of a macro the `utf8mb4_bin` collation,
+  in place of the default one of the server, which ignores case and accents.
+- On MySQL and MariaDB, the macros and the rolls of an owner or a context are no longer taken for those of an identifier
+  that differs by final spaces only, which these databases ignore: the lengths are compared too.
+
+### Changed
+
+- The proof page of a hidden roll revealed says when it was a decoy, which `tilttek/secret-rolls` 0.4 rolls, and its
+  recipe counts the `true` that ends the JSON of a decoy. The recipe is a translation key: an application that
+  translates it takes the new sentence.
+
 ## 0.4.0-alpha - 2026-12-26
 
 ### Security

@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=4255b5bf5aa6b032c832f11fa4c2ef394bf820322176590340da7c5bb5f33aa0 -->
+<!-- phil-dev source-sha256=92831c546f69195bdafc8ec18b22e338849de932281e64af06779d8b0a00a375 -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,27 @@
 Tous les changements notables de `tilttek/dice-bundle` sont consignés dans ce fichier.
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.5.0-alpha - 2026-12-29
+
+**À la mise à niveau** : sur MySQL et MariaDB, exécutez la migration que le prochain `doctrine:migrations:diff` écrit,
+qui amène les identifiants à `utf8mb4_bin` et garde chaque ligne. Elle s'arrête si une table contient deux identifiants
+qui ne diffèrent que par des espaces finales. Voir [De 0.4 à 0.5](doc/fr/upgrading.md#de-04-à-05). Sur PostgreSQL, il
+n'y a rien à exécuter.
+
+### Sécurité
+
+- Sur MySQL et MariaDB, les macros et les lancers d'`ann` ne sont plus lus, remplacés, exportés ni effacés comme ceux
+  d'`Ann` ou d'`ánn` : `BinaryKeysListener` donne au propriétaire, au contexte et au nom d'une macro la collation
+  `utf8mb4_bin`, au lieu de celle du serveur par défaut, qui ignore la casse et les accents.
+- Sur MySQL et MariaDB, les macros et les lancers d'un propriétaire ou d'un contexte ne sont plus pris pour ceux d'un
+  identifiant qui ne diffère que par des espaces finales, que ces bases ignorent : les longueurs sont comparées aussi.
+
+### Modifié
+
+- La page de preuve d'un jet caché révélé dit quand c'était un leurre, que `tilttek/secret-rolls` 0.4 lance, et sa
+  recette compte le `true` qui termine le JSON d'un leurre. La recette est une clé de traduction : une application qui
+  la traduit prend la nouvelle phrase.
 
 ## 0.4.0-alpha - 2026-12-26
 
